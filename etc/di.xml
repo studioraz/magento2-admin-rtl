@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="AssetPreProcessorPool">
+        <arguments>
+            <argument name="preprocessors" xsi:type="array">
+                <item name="css" xsi:type="array">
+                    <item name="rtl_admin" xsi:type="array">
+                        <item name="after" xsi:type="string">module_notation</item>
+                        <item name="class" xsi:type="string">SR\AdminRtl\Model\Css\AdminRtlPreProcessor</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Magento\Deploy\Strategy\CompactDeploy">
+        <plugin name="sr_admin_rtl_reject_compact" type="SR\AdminRtl\Plugin\Deploy\RejectCompactStrategy"/>
+    </type>
+
+    <!-- Extension point: other modules add items to these arrays from their own di.xml. -->
+    <type name="SR\AdminRtl\Model\Css\AdminRtlPreProcessor">
+        <arguments>
+            <argument name="excludedPaths" xsi:type="array">
+                <!-- Ships its own [dir=rtl] rules -->
+                <item name="hugerte" xsi:type="string">/hugerte/</item>
+                <!-- Ships its own jstree-rtl rules -->
+                <item name="jstree" xsi:type="string">/jquery/jstree/</item>
+                <!-- Popups positioned by JavaScript -->
+                <item name="colorpicker" xsi:type="string">/jquery/colorpicker/</item>
+                <item name="prototype_windows" xsi:type="string">/prototype/windows/</item>
+                <!-- Code is always LTR -->
+                <item name="codemirror" xsi:type="string">/codemirror</item>
+            </argument>
+            <argument name="ignoredSelectors" xsi:type="array">
+                <!-- Already written for RTL -->
+                <item name="rtl_class" xsi:type="string">-rtl\b</item>
+                <item name="dir_attribute" xsi:type="string">\[dir[=\]]</item>
+                <!-- JavaScript picks the side -->
+                <item name="tooltip_tail" xsi:type="string">\.data-tooltip-tail</item>
+                <item name="drag_ghost" xsi:type="string">\._dragging-copy</item>
+                <item name="colorpicker_surface" xsi:type="string">\.sp-</item>
+                <item name="slider_handle" xsi:type="string">\.ui-slider-handle</item>
+                <!-- Offsets into an icon sprite -->
+                <item name="media_gallery_tree_icons" xsi:type="string">\.media-gallery-container \.jstree-default</item>
+                <!-- Physical settings: left means left in every direction -->
+                <item name="margins_widget" xsi:type="string">\.layout-onion</item>
+                <item name="collage" xsi:type="string">collage-(left|right)</item>
+                <item name="tabs_alignment" xsi:type="string">tab-align-(left|right)</item>
+                <!-- The arrow sits in the padding-left that is saved with the content -->
+                <item name="accordion_arrow" xsi:type="string">\.pagebuilder-faq-item-collapsible:before</item>
+            </argument>
+            <!-- Page Builder's canvas has its own direction, so these rules are published once for each. -->
+            <argument name="contentSelectors" xsi:type="array">
+                <item name="page_builder" xsi:type="string">^(?!.*\.pagebuilder-(stage|header|panel|wysiwyg|draggable)).*(\.pagebuilder-|\[data-content-type|\.slick-)</item>
+            </argument>
+            <argument name="contentScope" xsi:type="string">.pagebuilder-stage</argument>
+        </arguments>
+    </type>
+</config>

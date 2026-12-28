@@ -1,0 +1,226 @@
+/* Loaded for RTL locales only. Every rule except the fonts is scoped to html[dir=rtl], which also keeps it from being flipped. */
+
+/* Magento's copy of Open Sans has no Hebrew letters. These add them from Heebo, one rule per
+   weight that Open Sans has. */
+@font-face {
+    font-family: 'Open Sans';
+    src: url('../fonts/heebo/heebo-hebrew.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+
+@font-face {
+    font-family: 'Open Sans';
+    src: url('../fonts/heebo/heebo-hebrew.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+
+@font-face {
+    font-family: 'Open Sans';
+    src: url('../fonts/heebo/heebo-hebrew.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+
+@font-face {
+    font-family: 'Open Sans';
+    src: url('../fonts/heebo/heebo-hebrew.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+
+/* Free text takes its direction from the first letter, like dir=auto, for dynamically added fields too. */
+html[dir=rtl] input[type=text],
+html[dir=rtl] input[type=search],
+html[dir=rtl] textarea,
+html[dir=rtl] address,
+html[dir=rtl] address div {
+    unicode-bidi: plaintext;
+}
+
+html[dir=rtl] input[type=text],
+html[dir=rtl] input[type=search],
+html[dir=rtl] address {
+    text-align: right;
+}
+
+/* Codes, numbers and addresses. Other modules can add their fields with the same rule. */
+html[dir=rtl] input[type=email],
+html[dir=rtl] input[type=tel],
+html[dir=rtl] input[type=url],
+html[dir=rtl] input[type=number],
+html[dir=rtl] input[type=password],
+html[dir=rtl] input[name$="sku"],
+html[dir=rtl] input[name$="sku]"],
+html[dir=rtl] input[name$="url_key"],
+html[dir=rtl] input[name$="url_key]"],
+html[dir=rtl] input[name$="identifier"],
+html[dir=rtl] input[name$="identifier]"],
+html[dir=rtl] input[name$="code"],
+html[dir=rtl] input[name$="code]"],
+html[dir=rtl] input[name$="url"],
+html[dir=rtl] input[name$="url]"],
+html[dir=rtl] input[name$="email"],
+html[dir=rtl] input[name$="email]"],
+html[dir=rtl] input[name$="phone"],
+html[dir=rtl] input[name$="phone]"],
+html[dir=rtl] input[name$="fax"],
+html[dir=rtl] input[name$="fax]"],
+html[dir=rtl] input[name$="price"],
+html[dir=rtl] input[name$="price]"],
+html[dir=rtl] input[name$="qty"],
+html[dir=rtl] input[name$="qty]"],
+html[dir=rtl] input[name$="amount"],
+html[dir=rtl] input[name$="amount]"],
+html[dir=rtl] input[name$="weight"],
+html[dir=rtl] input[name$="weight]"] {
+    direction: ltr;
+    text-align: right;
+    unicode-bidi: normal;
+}
+
+/* Layout XML and the HTML source dialog of the editor */
+html[dir=rtl] textarea[name*=layout_update],
+html[dir=rtl] .tox-dialog .tox-textarea {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: normal;
+}
+
+html[dir=rtl] pre,
+html[dir=rtl] code {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+}
+
+/* === Shell and listings === */
+
+/* Icon glyphs count as LTR characters, so beside an English label they would land on the wrong side */
+html[dir=rtl] button::before,
+html[dir=rtl] button::after,
+html[dir=rtl] a::before,
+html[dir=rtl] a::after {
+    unicode-bidi: isolate;
+}
+
+/* Arrow glyphs of the icon font */
+html[dir=rtl] .action-previous::before,
+html[dir=rtl] .action-next::before,
+html[dir=rtl] .page-actions .back::before,
+html[dir=rtl] .page-actions .action-back::before,
+html[dir=rtl] .selectmenu .action-save::before,
+html[dir=rtl] .admin__data-grid-action-bookmarks .action-submit::before,
+html[dir=rtl] .order-discounts .admin__field .action-default::before,
+html[dir=rtl] .order-sidebar .admin__table-primary .icon-add::after {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* Collapsed-folder arrow of the media gallery tree */
+html[dir=rtl] .media-gallery-container .jstree-closed > .jstree-ocl {
+    transform: scaleX(-1);
+}
+
+/* Values take their direction from their own text ("404 Not Found", phones, SKUs) but stay at the start edge.
+   Multi-line cells are left out: they indent nested store names with leading spaces. */
+html[dir=rtl] .data-grid-cell-content:not(:has(br)),
+html[dir=rtl] .data-grid-search-control,
+html[dir=rtl] .search-global-input {
+    unicode-bidi: plaintext;
+    text-align: right;
+}
+
+/* === Forms, modals and editor === */
+/* A currency symbol stands to the left of the amount in both directions */
+html[dir=rtl] .admin__control-addon .admin__addon-prefix {
+    order: 3;
+    padding-inline-end: 1rem;
+}
+
+/* === Legacy screens and sign-in === */
+
+/* Keeps the currency sign next to its number when the surrounding text is English */
+html[dir=rtl] .price {
+    unicode-bidi: isolate;
+}
+
+/* JavaScript places it 30px to the right of the pointer, over the menu; move it to the left side */
+html[dir=rtl] .gift-options-tooltip {
+    transform: translateX(calc(-100% - 60px));
+}
+
+/* The preview shows the message as customers get it, whatever the direction of the Admin */
+html[dir=rtl] .adminhtml-email_template-popup {
+    direction: ltr;
+}
+
+html[dir=rtl] .adminhtml-email_template-popup :is(ul, ol) {
+    padding-left: 0;
+}
+
+/* HTML and CSS source of email and newsletter templates */
+html[dir=rtl] #template_text,
+html[dir=rtl] #template_styles,
+html[dir=rtl] textarea#text,
+html[dir=rtl] textarea#html_value {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: normal;
+}
+
+/* === Page Builder === */
+
+/* The canvas has its own direction, which can differ from the admin's */
+html[dir=rtl] .pagebuilder-stage[dir=ltr] {
+    text-align: left;
+}
+
+html[dir=rtl] .pagebuilder-stage[dir=ltr] .slick-slide {
+    float: left;
+}
+
+/* Same reset as the theme's own; :where() keeps it as weak, so content rules still win */
+:where(html[dir=rtl] .pagebuilder-stage[dir=ltr]) ul,
+:where(html[dir=rtl] .pagebuilder-stage[dir=ltr]) ol,
+:where(html[dir=rtl] .pagebuilder-stage[dir=ltr]) dl {
+    padding-left: 0;
+}
+
+/* Collage left is a physical setting; block boxes would start at the right */
+html[dir=rtl] .pagebuilder-stage[dir=rtl] [data-appearance=collage-left] .pagebuilder-overlay {
+    margin-right: auto;
+}
+
+/* Arrow glyphs of the icon font */
+html[dir=rtl] .pagebuilder-stage[dir=rtl] .slick-prev::before,
+html[dir=rtl] .pagebuilder-stage[dir=rtl] .slick-next::before {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* Holding the header beside the panel with a sticky offset makes Chrome paint it out of place in RTL */
+html[dir=rtl] .pagebuilder-stage-wrapper.stage-full-screen .pagebuilder-header,
+html[dir=rtl] .pagebuilder-transition-out .pagebuilder-stage-wrapper .pagebuilder-header {
+    margin-inline-start: 150px;
+    right: auto;
+}
+
+/* The color picker is not flipped, so its floats need the matching direction */
+html[dir=rtl] .sp-container {
+    direction: ltr;
+}
+
+html[dir=rtl] .page-builder-content-direction {
+    margin-block-start: .8rem;
+    vertical-align: top;
+}
