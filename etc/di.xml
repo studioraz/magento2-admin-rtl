@@ -13,6 +13,15 @@
         </arguments>
     </virtualType>
 
+    <!-- Page Builder's compiled scripts call (0, _translate)("..."), which the core patterns do not find. -->
+    <type name="Magento\Translation\Model\Js\Config">
+        <arguments>
+            <argument name="patterns" xsi:type="array">
+                <item name="sr_compiled_translate" xsi:type="string"><![CDATA[~\(0,\s*_translate\)\(\s*(["'])(?<translate>(?:\\.|(?!\1)[^\\])+)\1\s*\)~s]]></item>
+            </argument>
+        </arguments>
+    </type>
+
     <type name="Magento\Deploy\Strategy\CompactDeploy">
         <plugin name="sr_admin_rtl_reject_compact" type="SR\AdminRtl\Plugin\Deploy\RejectCompactStrategy"/>
     </type>

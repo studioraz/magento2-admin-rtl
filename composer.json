@@ -12,6 +12,7 @@
         "magento/module-directory": "*",
         "magento/module-page-builder": "*",
         "magento/module-store": "*",
+        "magento/module-translation": "*",
         "magento/module-ui": "*",
         "studioraz/magento2-rtl-core": "^1.0"
     },

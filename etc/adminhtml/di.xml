@@ -5,5 +5,6 @@
     </type>
     <type name="Magento\PageBuilder\Model\Stage\Config">
         <plugin name="sr_admin_rtl_content_direction" type="SR\AdminRtl\Plugin\PageBuilder\AddContentDirection"/>
+        <plugin name="sr_admin_rtl_translate_labels" type="SR\AdminRtl\Plugin\PageBuilder\TranslateLabels"/>
     </type>
 </config>
