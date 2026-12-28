@@ -3,7 +3,7 @@
  * See LICENSE for license details.
  */
 
-// Shared by all locales: every mixin returns its target untouched when the direction is LTR.
+// Shared by all locales. The layout mixins do nothing when the direction is LTR.
 var config = {
     config: {
         mixins: {
@@ -14,6 +14,7 @@ var config = {
             'mage/calendar': {'SR_AdminRtl/js/mixin/calendar': true},
             'mage/adminhtml/wysiwyg/tiny_mce/tinymceAdapter': {'SR_AdminRtl/js/mixin/editor': true},
             'Magento_PageBuilder/js/page-builder': {'SR_AdminRtl/js/mixin/page-builder': true},
+            'Magento_PageBuilder/js/content-type/preview': {'SR_AdminRtl/js/mixin/content-type-preview': true},
             'Magento_PageBuilder/js/content-type/column/resize': {'SR_AdminRtl/js/mixin/column-resize': true},
             'Magento_PageBuilder/js/content-type/column-line/preview': {'SR_AdminRtl/js/mixin/column-line-preview': true},
             'Magento_PageBuilder/js/content-type/column-line/drag-and-drop': {'SR_AdminRtl/js/mixin/column-line-drag-and-drop': true},
